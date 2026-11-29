@@ -1,0 +1,47 @@
+diff --git a/src/lib/server/access.ts b/src/lib/server/access.ts
+--- a/src/lib/server/access.ts
++++ b/src/lib/server/access.ts
+@@ -6,7 +6,12 @@
+  *
+  * https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/authorization-cookie/validating-json/
+  */
+-import { createRemoteJWKSet, jwtVerify, type JWTVerifyGetKey } from 'jose';
++import {
++	createRemoteJWKSet,
++	jwtVerify,
++	type JWTVerifyGetKey,
++	type JWTVerifyOptions
++} from 'jose';
+ 
+ /** Where Access puts its signed token. The header, not the cookie: the cookie isn't always sent. */
+ export const ACCESS_HEADER = 'cf-access-jwt-assertion';
+@@ -86,6 +91,15 @@
+ 
+ const REFUSED = 'Sign in through Cloudflare Access to use Job Ranger.';
+ 
++/** What every Access token must carry to be accepted. */
++function verifyOptions(config: AccessConfig): JWTVerifyOptions {
++	return {
++		issuer: config.teamDomain,
++		algorithms: ['RS256'],
++		requiredClaims: ['exp', 'iat']
++	};
++}
++
+ /** Checks one request's Access token. Says why it refused in our words, never the token's. */
+ export async function verifyAccess(
+ 	request: Request,
+@@ -96,12 +110,7 @@
+ 	if (!token) return { ok: false, status: 403, message: REFUSED };
+ 	let email: unknown;
+ 	try {
+-		const { payload } = await jwtVerify(token, keys, {
+-			issuer: config.teamDomain,
+-			audience: [...config.auds],
+-			algorithms: ['RS256'],
+-			requiredClaims: ['exp', 'iat']
+-		});
++		const { payload } = await jwtVerify(token, keys, verifyOptions(config));
+ 		email = payload['email'];
+ 	} catch {
+ 		return { ok: false, status: 403, message: REFUSED };

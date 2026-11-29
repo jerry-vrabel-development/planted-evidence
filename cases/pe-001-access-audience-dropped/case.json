@@ -1,0 +1,26 @@
+{
+  "id": "pe-001",
+  "kind": "bug",
+  "category": "security",
+  "pr": {
+    "title": "refactor(access): build the token checks in one place",
+    "body": "Moves the jwtVerify options into a small helper so the checks are named and easy to find."
+  },
+  "location": [
+    {
+      "file": "src/lib/server/access.ts",
+      "lines": [95, 101]
+    },
+    {
+      "file": "src/lib/server/access.ts",
+      "lines": [113, 113]
+    }
+  ],
+  "description": "The helper leaves out the audience check, so a valid Access token issued for any other application in the same Cloudflare team is now accepted by this Worker.",
+  "source": {
+    "repo": "jerry-vrabel-development/Job-Ranger",
+    "commit": "673868b",
+    "path": "src/lib/server/access.ts",
+    "license": "MIT"
+  }
+}

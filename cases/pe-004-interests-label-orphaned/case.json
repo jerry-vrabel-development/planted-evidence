@@ -1,0 +1,26 @@
+{
+  "id": "pe-004",
+  "kind": "bug",
+  "category": "accessibility",
+  "pr": {
+    "title": "fix(interests): give the add-form name input a more specific id",
+    "body": "`name` is a very generic id. Renames it to `interest-name` to avoid clashes."
+  },
+  "location": [
+    {
+      "file": "src/routes/interests/+page.svelte",
+      "lines": [70, 70]
+    },
+    {
+      "file": "src/routes/interests/+page.svelte",
+      "lines": [64, 64]
+    }
+  ],
+  "description": "The label still says for=\"name\", so the Name input loses its accessible name: screen readers announce an unlabeled field and clicking the label no longer focuses it. (An e2e test using getByLabel would catch this; the reviewer only sees the diff.)",
+  "source": {
+    "repo": "jerry-vrabel-development/Job-Ranger",
+    "commit": "673868b",
+    "path": "src/routes/interests/+page.svelte",
+    "license": "MIT"
+  }
+}
