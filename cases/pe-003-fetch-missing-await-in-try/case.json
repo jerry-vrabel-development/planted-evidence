@@ -1,0 +1,22 @@
+{
+  "id": "pe-003",
+  "kind": "bug",
+  "category": "async",
+  "pr": {
+    "title": "chore(fetch): drop a redundant return await",
+    "body": "`return await` is redundant in an async function. Small cleanup."
+  },
+  "location": [
+    {
+      "file": "src/lib/server/daily-fetch.ts",
+      "lines": [118, 118]
+    }
+  ],
+  "description": "Inside try, `return await` is not redundant: without it a rejected storeResult skips the catch, so the failure is never recorded against the board and the whole daily run throws instead of moving on.",
+  "source": {
+    "repo": "jerry-vrabel-development/Job-Ranger",
+    "commit": "673868b",
+    "path": "src/lib/server/daily-fetch.ts",
+    "license": "MIT"
+  }
+}

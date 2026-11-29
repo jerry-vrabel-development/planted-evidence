@@ -1,0 +1,21 @@
+diff --git a/src/lib/server/access.ts b/src/lib/server/access.ts
+--- a/src/lib/server/access.ts
++++ b/src/lib/server/access.ts
+@@ -133,10 +133,16 @@
+ 	return verifyAccess(request, config, keysFor(config.teamDomain));
+ }
+ 
++/** Refusals are plain text and must never be cached. */
++const REFUSAL_HEADERS = {
++	'content-type': 'text/plain; charset=utf-8',
++	'cache-control': 'no-store'
++} as const;
++
+ /** The plain-text refusal, never cached. */
+ export function refusal(result: Extract<AccessResult, { ok: false }>): Response {
+ 	return new Response(result.message, {
+ 		status: result.status,
+-		headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' }
++		headers: REFUSAL_HEADERS
+ 	});
+ }

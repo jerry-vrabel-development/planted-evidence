@@ -1,0 +1,12 @@
+diff --git a/src/routes/interests/+page.svelte b/src/routes/interests/+page.svelte
+--- a/src/routes/interests/+page.svelte
++++ b/src/routes/interests/+page.svelte
+@@ -67,7 +67,7 @@
+ 				<p class="error" id="name-error"><strong>Error:</strong> {add?.message}</p>
+ 			{/if}
+ 			<input
+-				id="name"
++				id="interest-name"
+ 				name="name"
+ 				type="text"
+ 				autocomplete="off"

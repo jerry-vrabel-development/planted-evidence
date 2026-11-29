@@ -1,0 +1,22 @@
+{
+  "id": "pe-002",
+  "kind": "bug",
+  "category": "boundary",
+  "pr": {
+    "title": "refactor(evals): compute the ideal gain without a mutable loop",
+    "body": "Replaces the counting loop in ndcg with Array.from and reduce. No behavior change intended."
+  },
+  "location": [
+    {
+      "file": "src/lib/evals/metrics.ts",
+      "lines": [106, 109]
+    }
+  ],
+  "description": "The ideal gain sums total - 1 places instead of total, so nDCG is inflated and can exceed 1; with one wanted job the ideal is 0 and the result is Infinity or NaN.",
+  "source": {
+    "repo": "jerry-vrabel-development/Job-Ranger",
+    "commit": "673868b",
+    "path": "src/lib/evals/metrics.ts",
+    "license": "MIT"
+  }
+}

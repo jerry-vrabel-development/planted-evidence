@@ -1,0 +1,15 @@
+{
+  "id": "pe-005",
+  "kind": "clean",
+  "pr": {
+    "title": "refactor(access): name the refusal headers",
+    "body": "Pulls the refusal response headers into a named constant. No behavior change."
+  },
+  "description": "Behavior is unchanged: Response copies the headers object, and the values are identical. Any must-fix comment here is a false alarm.",
+  "source": {
+    "repo": "jerry-vrabel-development/Job-Ranger",
+    "commit": "673868b",
+    "path": "src/lib/server/access.ts",
+    "license": "MIT"
+  }
+}

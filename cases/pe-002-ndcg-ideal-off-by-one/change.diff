@@ -1,0 +1,16 @@
+diff --git a/src/lib/evals/metrics.ts b/src/lib/evals/metrics.ts
+--- a/src/lib/evals/metrics.ts
++++ b/src/lib/evals/metrics.ts
+@@ -103,8 +103,10 @@
+ 		gain += (wantedIn(group) * spread) / group.length;
+ 		place += group.length;
+ 	}
+-	let ideal = 0;
+-	for (let i = 1; i <= total; i++) ideal += discount(i);
++	const ideal = Array.from({ length: total - 1 }, (_, i) => discount(i + 1)).reduce(
++		(sum, value) => sum + value,
++		0
++	);
+ 	return { share: gain / ideal, of: items.length };
+ }
+ 

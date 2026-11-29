@@ -1,0 +1,12 @@
+diff --git a/src/lib/server/daily-fetch.ts b/src/lib/server/daily-fetch.ts
+--- a/src/lib/server/daily-fetch.ts
++++ b/src/lib/server/daily-fetch.ts
+@@ -115,7 +115,7 @@
+ ): Promise<BoardCheck> {
+ 	try {
+ 		const result = await fetchBoard(ADAPTERS[board.source], board, fetcher);
+-		return await storeResult(db, board, result, now);
++		return storeResult(db, board, result, now);
+ 	} catch (error) {
+ 		const note = failureNote(error);
+ 		await recordFetch(db, board, now, false, note);
